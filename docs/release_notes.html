@@ -1,5 +1,5 @@
 ---
-title: "Release Notes for Version 11.92.20783"
+title: "Release Notes for Version 11.92.20790"
 layout: default
 permalink: /release_notes.html
 ---
@@ -21,7 +21,7 @@ permalink: /release_notes.html
 </div><!-- top -->
 <div class="PageDoc"><div class="header">
   <div class="headertitle">
-<div class="title">Release Notes for Version 11.92.20783 </div>  </div>
+<div class="title">Release Notes for Version 11.92.20790 </div>  </div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>This section is divided into the following subsections:</p>
@@ -63,8 +63,8 @@ Distribution Contents</h1>
  </p>
 <h1><a class="anchor" id="sec_changes"></a>
 Changes Since Prior Releases</h1>
-<p>The current version is 11.92.20783. It includes Dr. Memory and the Dr. Memory Framework (DRMF) in the same package as DynamoRIO. DRMF provides the umbra, drsyscall, and drsymcache Extensions for use by clients.</p>
-<p>The changes between version 11.92.20783 and 11.3.0 include the following compatibility changes:</p><ul>
+<p>The current version is 11.92.20790. It includes Dr. Memory and the Dr. Memory Framework (DRMF) in the same package as DynamoRIO. DRMF provides the umbra, drsyscall, and drsymcache Extensions for use by clients.</p>
+<p>The changes between version 11.92.20790 and 11.3.0 include the following compatibility changes:</p><ul>
 <li>On 32-bit Arm the size of <a class="el" href="dr__defines_8h.html#ab55fe2529e760adfd88197d0246bc074">dr_mcontext_t</a> has been increased by 4 and the struct is now required to be 8-byte aligned. The offset of the field "simd" has changed.</li>
 <li>Added new fields elf_path and elf_path_size to dr_memory_dump_spec_t. When <a class="el" href="dr__tools_8h.html#afa268a6496cad930513c1f0353fdd06e">dr_create_memory_dump()</a> returns true and elf_path is not NULL, elf_path will be written with the path to the memory dump file.</li>
 <li>Added new argument access_type of enum cache_access_type_t to the method access_update() of the classes <a class="el" href="classdynamorio_1_1drmemtrace_1_1cache__replacement__policy__t.html">dynamorio::drmemtrace::cache_replacement_policy_t</a> and dynamorio::drmemtrace::caching_device_t. Possible values are:<ul>
@@ -80,8 +80,10 @@ Changes Since Prior Releases</h1>
 <li>Moved the switch type enum from <a class="el" href="scheduler_8h.html" title="DrMemtrace top-level trace scheduler.">scheduler.h</a> to <a class="el" href="trace__entry_8h.html" title="DrMemtrace trace entry enum types and definitions.">trace_entry.h</a>, now referenced as <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ad43c30e27dd0fd0f05906eebbea5997b">dynamorio::drmemtrace::switch_type_t</a>.</li>
 <li>Added <a class="el" href="struct__drvector__t.html#a7f9c936043bda2da52ac08d4fddd9b87">drvector_t.config</a> field which contains additional configuration parameters for a <a class="el" href="group__drcontainers.html#gad6c70a83ab635d96376710bffe4e4ced">drvector_t</a>. It currently contains <a class="el" href="struct__drvector__config__t.html#a9f725ad445b7a9daf513e084da1b875c">drvector_config_t.zero_alloc</a> that when set to true sets every entry pointer of the drvector's storage to 0 using memset().</li>
 <li>Added <a class="el" href="struct__dr__mem__info__t.html#a8454612c837f5f6f76b819843d4beb6f">dr_mem_info_t.is_shared</a> on Linux to identify shared mappings.</li>
+<li>Renamed the drcontainers hashtable header from <code>hashtable.h</code> to <code><a class="el" href="drhashtable_8h.html" title="Header for DynamoRIO Hashtable Extension.">drhashtable.h</a></code> and all drcontainers hashtable functions from <code>hashtable_*</code> to <code>drhashtable_*</code> to avoid header and global symbol conflicts when statically linking with other libraries.</li>
+<li>Renamed the core open-address hashtable API from <code>dr_hashtable_*</code> to <code>dr_openaddress_hashtable_*</code> to distinguish it from drcontainers <code>drhashtable_*</code>.</li>
 </ul>
-<p>The changes between version 11.92.20783 and 11.3.0 include the following minor compatibility changes:</p>
+<p>The changes between version 11.92.20790 and 11.3.0 include the following minor compatibility changes:</p>
 <ul>
 <li>Added <a class="el" href="group__drmgr.html#ga233a12a964639905520d64c38bda40ef">drmgr_register_exit_event()</a>, <a class="el" href="group__drmgr.html#ga05642880e7d09b468bb28cc4d4bc9fd9">drmgr_unregister_exit_event()</a>, <a class="el" href="group__drmgr.html#ga47ac0eb7ae1d63f4a80e7e77dac0e647">drmgr_register_exit_event_user_data()</a>, and <a class="el" href="group__drmgr.html#ga450ef70dcea0b533e9627c71818510d2">drmgr_unregister_exit_event_user_data()</a>, which are required to be used instead of <a class="el" href="dr__events_8h.html#a32f38cabf4b2c554ce4e476c5d5f6f3a">dr_register_exit_event()</a> when using drmgr and provide priorities and user data to the exit event.</li>
 <li>Added <a class="el" href="group__drmgr.html#ga27249c169d56944f813995dc93c82867">drmgr_register_filter_syscall_event()</a>, <a class="el" href="group__drmgr.html#gad476b725b2b1098b1ec6e624f259dced">drmgr_unregister_filter_syscall_event()</a>, <a class="el" href="group__drmgr.html#ga1538ad0a664e9af608b3f0f91f29ae4a">drmgr_register_filter_syscall_event_user_data()</a>, and <a class="el" href="group__drmgr.html#ga245e5f1c3d186a91e67116a0261df13e">drmgr_unregister_filter_syscall_event_user_data()</a>, which are required to be used instead of <a class="el" href="dr__events_8h.html#a1f98fd4c247abe6c7fcc6d02291b44de">dr_register_filter_syscall_event()</a> when using drmgr and provide priorities and user data to the filter event.</li>
@@ -97,6 +99,7 @@ Changes Since Prior Releases</h1>
 <li>Added <a class="el" href="group__drmgr.html#gac77a2ca6e4372d2f214c05d48d6f8f1d">drmgr_register_pre_detach_event()</a>, <a class="el" href="group__drmgr.html#ga1854cf4d9c52a8b67421b55a8fc99a5b">drmgr_unregister_pre_detach_event()</a>, <a class="el" href="group__drmgr.html#gaf549e25f407c85df705992ce3cb379ff">drmgr_register_pre_detach_event_user_data()</a>, and <a class="el" href="group__drmgr.html#ga3a644c3f78d2a29a2de600f72f30b2a4">drmgr_unregister_pre_detach_event_user_data()</a>, which are required to be used instead of <a class="el" href="dr__events_8h.html#a62b3d8421215e3bcdbc9c86aa68c0421">dr_register_pre_detach_event()</a> when using drmgr and provide priorities and user data to the pre-detach event.</li>
 <li>A C++17-supporting toolchain is now required to build.</li>
 <li>The drmemtrace record type <a class="el" href="namespacedynamorio_1_1drmemtrace.html#a00e926de2230d3f712dcae422e6cb59ca232a2e0ec49a9bbfff1a8b89cdf0f9eb">dynamorio::drmemtrace::TRACE_TYPE_INSTR_NO_FETCH</a> is no longer present in offline or online traces with the new drmemtrace trace version <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ad84239da3ba299ee4ebcf24134e6b5daa5b2bc14027092d92538c1cb9d7df0c4b">dynamorio::drmemtrace::TRACE_ENTRY_VERSION_NO_UNFETCHED_INSTRUCTIONS</a>. Instead, a repeated string loop will start with an instruction fetch of the new type <a class="el" href="namespacedynamorio_1_1drmemtrace.html#a00e926de2230d3f712dcae422e6cb59ca8f793be064cf0e1b73fea6a3ad2252cd">dynamorio::drmemtrace::TRACE_TYPE_INSTR_REPEATED</a>, followed by consecutive load and store records.</li>
+<li>Added the fields phys0, num_translations, and phys_rest to the data and instruction structures of <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ae4a471ed806967b2b6f911b6ef770704">dynamorio::drmemtrace::memref_t</a>, holding the as-traced physical address and size of each virtual-to-physical translation touched by the access, filled in by <a class="el" href="classdynamorio_1_1drmemtrace_1_1reader__t.html">dynamorio::drmemtrace::reader_t</a> from the <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ab8531c7f66ccc0d7fe59f436844a295cac813a9bfcc56c78e4b891542c09fedd2">dynamorio::drmemtrace::TRACE_MARKER_TYPE_PHYSICAL_ADDRESS</a> markers. This increases the size of <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ae4a471ed806967b2b6f911b6ef770704">dynamorio::drmemtrace::memref_t</a>. phys_rest is only valid until the reader produces the next record.</li>
 </ul>
 <p>Further non-compatibility-affecting changes include:</p><ul>
 <li>Changed the types of <code>block_size</code>, <code>total_size</code>, <code>num_blocks</code>, to <code>int64_t</code> in dynamorio::drmemtrace::caching_device_t and its deriving classes.</li>
@@ -122,7 +125,7 @@ Changes Since Prior Releases</h1>
 <li>Added a new library, drsyscall_record_lib, for reading and writing detailed syscall records. These records capture arguments, memory regions, and return codes. A new viewer, drsyscall_record_viewer, was also added to display the contents of these records.</li>
 <li>Added the class <a class="el" href="classdynamorio_1_1drmemtrace_1_1policy__rrip__t.html">dynamorio::drmemtrace::policy_rrip_t</a> which implements RRIP cache replacement policy model for the drcachesim tool.</li>
 <li>Added a new memtrace_stream_t::get_next_trace_pc() API for offline analysis and scheduling of non-i-filtered thread-sharded traces that returns the next continuous PC in the trace, which is from the next instruction or the next <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ab8531c7f66ccc0d7fe59f436844a295ca3b75f9115bb4146ed5540412e36bdd5a">dynamorio::drmemtrace::TRACE_MARKER_TYPE_KERNEL_EVENT</a> marker, whichever comes first.</li>
-<li>Added a new <a class="el" href="group__drcontainers.html#gab84bdc794f91cd7691bb434877df1d3c">hashtable_t</a> iterator <a class="el" href="group__drcontainers.html#gaf406a7d846f101444aa4665a2ada8b1f">hashtable_apply_to_all_key_payload_pairs_user_data()</a> that exposes the key of every element in the table.</li>
+<li>Added a new <a class="el" href="group__drcontainers.html#gab84bdc794f91cd7691bb434877df1d3c">hashtable_t</a> iterator <a class="el" href="group__drcontainers.html#ga6e5a9b7c4211ad37106ed136a71ed3e1">drhashtable_apply_to_all_key_payload_pairs_user_data()</a> that exposes the key of every element in the table.</li>
 <li>Added a new DynamoRIO client "DrPoints" in clients/drpoints to compute the Basic Block Vectors of a program given a user-defined instruction interval.</li>
 <li>Added a new drmemtrace option -exit_after_instrs which applies to all tools and exits after N instructions.</li>
 <li>Added <a class="el" href="group__drcontainers.html#ga79924fa050e3c76126eeb3865a66265a">drvector_clear()</a> API that clears a <a class="el" href="group__drcontainers.html#gad6c70a83ab635d96376710bffe4e4ced">drvector_t</a> storage without deleting it.</li>
@@ -257,7 +260,7 @@ Changes Since Prior Releases</h1>
 <li>Added compression of drmemtrace raw offline files with various compression choices under the -raw_compress option. Compressing with lz4 is now the default (if built with lz4 support).</li>
 <li>Added <a class="el" href="group__drcovlib.html#ga61dd384f84b28f8e639a5333c6dc15ff">drmodtrack_lookup_pc_from_index()</a>.</li>
 <li>Added -use_physical support to drcachesim offline traces using three new marker types: <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ab8531c7f66ccc0d7fe59f436844a295cac813a9bfcc56c78e4b891542c09fedd2">dynamorio::drmemtrace::TRACE_MARKER_TYPE_PHYSICAL_ADDRESS</a>, <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ab8531c7f66ccc0d7fe59f436844a295cab9c233dfb71ebc8ddf73c8cb65821003">dynamorio::drmemtrace::TRACE_MARKER_TYPE_VIRTUAL_ADDRESS</a>, and <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ab8531c7f66ccc0d7fe59f436844a295cafd52b9fb11da89b2e8768d729a770aa1">dynamorio::drmemtrace::TRACE_MARKER_TYPE_PHYSICAL_ADDRESS_NOT_AVAILABLE</a>.</li>
-<li>Added an open-address hashtable implementation for cases where third-party libraries must be avoided and open addressing is best: <a class="el" href="dr__tools_8h.html#a402fb239f3004c01919b6d9e805e27ae">dr_hashtable_create()</a>, <a class="el" href="dr__tools_8h.html#a238aacd48466e8a3d2b5eaf49a778cb2">dr_hashtable_destroy()</a>, <a class="el" href="dr__tools_8h.html#ac312c646d03e68b3aae8734a76426842">dr_hashtable_clear()</a>, <a class="el" href="dr__tools_8h.html#aa5181deddb941894386f7786d92ee58e">dr_hashtable_lookup()</a>, <a class="el" href="dr__tools_8h.html#a0c2c9fe087f01c73837b8773e0882ed7">dr_hashtable_add()</a>, <a class="el" href="dr__tools_8h.html#a591d0cd49bd9a54ee723edadf4f72895">dr_hashtable_remove()</a>.</li>
+<li>Added an open-address hashtable implementation for cases where third-party libraries must be avoided and open addressing is best: dr_hashtable_create(), dr_hashtable_destroy(), dr_hashtable_clear(), dr_hashtable_lookup(), dr_hashtable_add(), dr_hashtable_remove().</li>
 <li>Added a new <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ab8531c7f66ccc0d7fe59f436844a295ca8e4dd61f73f5da3d91ec2afddd6cbcf9">dynamorio::drmemtrace::TRACE_MARKER_TYPE_PAGE_SIZE</a> record to drcachesim offline traces.</li>
 <li>Added new drmemtrace options -L0I_filter and -L0D_filter that allow enabling online filtering for only instruction or only data entries respectively. The old option -L0_filter is deprecated but still supported for backward compatibility. It simply sets both the new options.</li>
 <li>Added a new DR extension, namely "drpttracer", which provides clients with tracing functionality via Intel's PT instruction tracing feature. This feature is still experimental and available only on Intel processors.</li>
@@ -363,7 +366,7 @@ Changes Since Prior Releases</h1>
 <li>Added a new encoding hint field to <a class="el" href="structinstr__t.html">instr_t</a>.</li>
 <li>Added a requirement that a C++11-compliant compiler be used with <a class="el" href="page_droption.html">DynamoRIO Option Parser</a>.</li>
 <li>Changed the syntax of the drcachesim -record_function option. It no longer takes in an identifier: the identifier is computed by the tracer. It thus takes pairs, with an optional third argument for flags such as "noret" to indicate that the return value should not be recorded. The tracer writes out a file listing functions traced and their identifiers with "id,library!symbol" on each line of the file.</li>
-<li>Added free_key_func to the drcontainers <a class="el" href="group__drcontainers.html#ga2e9225a8b532a579db4f193b2a236686">hashtable_configure()</a>, which adds a field to <a class="el" href="group__drcontainers.html#gad856384ed5ad3b1a1c42e5095d7432b8">hashtable_config_t</a>. Binary compatibility is maintained via the size field of the struct, but users who were not zeroing the whole structure and who update and recompile without setting the field may see crashes due to free_key_func being uninitialized.</li>
+<li>Added free_key_func to the drcontainers hashtable_configure(), which adds a field to <a class="el" href="group__drcontainers.html#gad856384ed5ad3b1a1c42e5095d7432b8">hashtable_config_t</a>. Binary compatibility is maintained via the size field of the struct, but users who were not zeroing the whole structure and who update and recompile without setting the field may see crashes due to free_key_func being uninitialized.</li>
 <li>Changed the 32-bit x86 stack alignment of DynamoRIO and clients built using DR's CMake configuration from 4 to 16 on Linux to match modern conventions.</li>
 </ul>
 <p>The changes between version 8.0.0 and 7.1.0 include the following minor compatibility changes:</p>
@@ -477,7 +480,7 @@ Changes Since Prior Releases</h1>
 <li>Added the CMake function configure_DynamoRIO_main_headers() to facilitate using drfrontendlib by itself.</li>
 <li>Added <a class="el" href="dr__ir__instr_8h.html#aa8a4ff65160ca859ad0716563ad99b42">instr_is_string_op()</a> and <a class="el" href="dr__ir__instr_8h.html#a9111efc06cd64862130c1a769e6647dd">instr_is_rep_string_op()</a>.</li>
 <li>Added <a class="el" href="dr__tools_8h.html#a659d0f08d07d8b969d8f6c998be24848">dr_app_recurlock_lock()</a>.</li>
-<li>Added <a class="el" href="group__drcontainers.html#ga01abdf4a47a2603aca94ab3f5be14c98">hashtable_apply_to_all_payloads()</a> to iterate over all payloads in a hashtable.</li>
+<li>Added hashtable_apply_to_all_payloads() to iterate over all payloads in a hashtable.</li>
 <li>Added <a class="el" href="group__drutil.html#ga1395f1e1f7c7f5d95f205f80689ef5d4">drutil_insert_get_mem_addr_ex()</a>.</li>
 <li>Added <a class="el" href="dr__tools_8h.html#ad8c794ef952f9163ac3c4927aa859dbf">dr_vfprintf()</a>.</li>
 <li>Added <a class="el" href="group__drmgr.html#ga798b4ae5da79d21d0e0b1a4eb962c950">drmgr_register_thread_init_event_user_data()</a> and <a class="el" href="group__drmgr.html#ga45210f010c66f233c8580aa1f58a294c">drmgr_unregister_thread_init_event_user_data()</a> to enable passing of user data.</li>
@@ -506,7 +509,7 @@ Changes Since Prior Releases</h1>
 <li>Added <a class="el" href="dr__tools_8h.html#aaaa686dee8c80b96c6615a1e42b46dbb">dr_abort_with_code()</a>.</li>
 <li>Added support for interoperability between emulation clients and observational clients: <a class="el" href="group__drmgr.html#gac779b3f5c1076450ad32083da0921768">emulated_instr_t</a>, <a class="el" href="group__drmgr.html#ga94b96a01f3fa0ce7ad6a5f675965d952">drmgr_insert_emulation_start()</a>, <a class="el" href="group__drmgr.html#ga2f7dd031774c812d485d4910846fbb73">drmgr_insert_emulation_end()</a>, <a class="el" href="group__drmgr.html#gae4a20b19e779581dccac41eca9bf8321">drmgr_is_emulation_start()</a>, <a class="el" href="group__drmgr.html#gaf2227473141100828d097eb98828b954">drmgr_is_emulation_end()</a> and <a class="el" href="group__drmgr.html#ga06d88910a5006346d01ce0733a0db517">drmgr_get_emulated_instr_data()</a>.</li>
 <li>Added <a class="el" href="group__drmgr.html#ga86c57fb975df20d3583bb41c421f628d">drmgr_register_signal_event_user_data()</a> and <a class="el" href="group__drmgr.html#ga75e39e277cba48e60006ecd5bb4cad8f">drmgr_unregister_signal_event_user_data()</a> to enable passing of user data.</li>
-<li>Added <a class="el" href="group__drcontainers.html#ga82d3119a99127a7d18441bbecc868699">hashtable_apply_to_all_payloads_user_data()</a> to iterate over all payloads in a hashtable with user data also available.</li>
+<li>Added hashtable_apply_to_all_payloads_user_data() to iterate over all payloads in a hashtable with user data also available.</li>
 <li>Added cmake function DynamoRIO_get_full_path that shall be used instead of reading the LOCATION target property.</li>
 <li>Added a drcachesim/drmemtrace analysis tool routine initialize() to help separate initialization that could fail from tool construction.</li>
 <li>Split raw2trace_directory_t initialization from its constructors into new initialize() and initialize_module_file() methods.</li>
@@ -671,7 +674,7 @@ Changes Since Prior Releases</h1>
 <li>Changed the default -stderr_mask on Windows to 0xC (for both release and debug), and the default -msgbox_mask on Windows release builds to 0xC, for better error reporting. For interactive runs, then, the user should explicitly pass -msgbox_mask 0.</li>
 <li>Added a flags output parameter to <a class="el" href="group__drsyms.html#ga4c38ae4b1348bfd1555f323037066b01">drsym_info_t</a>.</li>
 <li>Added <a class="el" href="dr__modules_8h.html#a86cf18673071ea870262fbb8cbc9a336">dr_module_contains_addr()</a> to make handling non-contiguous libraries easier.</li>
-<li>Added <a class="el" href="group__drcontainers.html#gac15c2ca65b95597ff2311f1040f1be53">hashtable_lock_self_owns()</a> to the drcontainers Extension.</li>
+<li>Added hashtable_lock_self_owns() to the drcontainers Extension.</li>
 <li>Added <a class="el" href="dr__ir__opnd_8h.html#a9b9773333faf1f49cd8421ee054ad290">opnd_create_reg_partial()</a> and <a class="el" href="dr__ir__opnd_8h.html#ac47cdf614648f0e0622e064b4f63d0f1">opnd_is_reg_partial()</a> for representing a partial multimedia register</li>
 <li>Added operand size suffixes on disassembly in the default mode. This can be disabled via -disasm_mask 0x8 or by calling disassemble_set_syntax(DR_DISASM_NO_OPND_SIZE).</li>
 <li>Added <a class="el" href="dr__ir__instr_8h.html#a6bb149eae980a77ceb36798fd7ebb096">instr_zeroes_ymmh()</a>.</li>
@@ -791,7 +794,7 @@ Changes Since Prior Releases</h1>
 <ul>
 <li>Added preliminary Windows 8 support, though private kernelbase.dll is not yet supported</li>
 <li>Added persistent cache support for clients via <a class="el" href="dr__events_8h.html#aec87c7a0a16eeddd03bc983970ba70b7">dr_register_persist_ro()</a>, <a class="el" href="dr__events_8h.html#a2a35a59709cad66c3f68e74314e2011f">dr_register_persist_rx()</a>, <a class="el" href="dr__events_8h.html#aeb97433efe87f1d86e453bfe766ea56e">dr_register_persist_rw()</a>, <a class="el" href="dr__events_8h.html#a15a89c0af1a58f59b80649aaeda219fc">dr_register_persist_patch()</a>, and <a class="el" href="dr__events_8h.html#a689518ac5d1ad136b13e03012702b209a8c6fbffdec0fe74acaf82d530ae03b00">DR_EMIT_PERSISTABLE</a>. However, <a class="el" href="dr__events_8h.html#a15a89c0af1a58f59b80649aaeda219fc">dr_register_persist_patch()</a> is still experimental, is in flux, and is subject to change in the next release.</li>
-<li>Added hashtable persistence support via <a class="el" href="group__drcontainers.html#gab3d52ff455ac9bab9ef5ffe49586e904">hashtable_persist_size()</a>, <a class="el" href="group__drcontainers.html#ga012f1fb1127c60d90bd76d662c3dbf4a">hashtable_persist()</a>, and <a class="el" href="group__drcontainers.html#ga5857998e61b2477997fad25adf71580b">hashtable_resurrect()</a></li>
+<li>Added hashtable persistence support via hashtable_persist_size(), hashtable_persist(), and hashtable_resurrect()</li>
 <li>Added <a class="el" href="group__drsyms.html#ga6b5e419be145c6956e796dbf3da1678d">drsym_get_type()</a>, <a class="el" href="group__drsyms.html#ga211ebdc7a540e7894a741aac8b2fc808">drsym_expand_type()</a>, and support for additional type categories for Windows drsyms.</li>
 <li>Ported the drinjectlib and drconfiglib libraries to Linux. Routines that are still Windows-only are marked in the API docs.</li>
 <li>Added <a class="el" href="dr__inject_8h.html#a4acf52ec4bc354ad729dd7e580e5ffb0">dr_inject_prepare_to_exec()</a> on Linux</li>
@@ -923,7 +926,7 @@ Changes Since Prior Releases</h1>
 <li>Added <a class="el" href="dr__ir__encode_8h.html#a285a9fb1eaa589b9bb143c8c85861b2b">instr_encode_to_copy()</a> and <a class="el" href="dr__ir__encode_8h.html#a8eacc8e4f757c7d3ed0e29f464021522">instrlist_encode_to_copy()</a></li>
 <li>Added <a class="el" href="dr__ir__disassemble_8h.html#ac5e34cc6c23ce496b13eebb043184552">disassemble_set_syntax()</a> for -syntax_intel control without runtime options and <a class="el" href="dr__proc_8h.html#a79cc51e1a110888f10b93ce0278ed01e">proc_set_vendor()</a> to control vendor-specific ISA details when decoding or encoding</li>
 <li>Added <a class="el" href="dr__ir__instrlist_8h.html#af7056885c9448d9702f9e3801709b379">instrlist_set_fall_through_target()</a> and <a class="el" href="dr__ir__instrlist_8h.html#a3f3342963e585ad2646bfee232ba6d14">instrlist_set_return_target()</a></li>
-<li>Added <a class="el" href="group__drcontainers.html#ga2bcb10d265f6005bbcef89129ad58548">hashtable_clear()</a> to the drcontainers Extension</li>
+<li>Added hashtable_clear() to the drcontainers Extension</li>
 <li>Several bug fixes</li>
 </ul>
 <hr  />
@@ -1298,5 +1301,5 @@ Plans for Future Releases</h1>
 <!--BEGIN GENERATE_TREEVIEW-->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer" style="float:none;text-align:center"><img border=0 src="favicon.png"> &nbsp;  DynamoRIO version 11.92.20783 --- Fri Nov 27 2026 03:08:44 &nbsp; <img border=0 src="favicon.png">
+    <li class="footer" style="float:none;text-align:center"><img border=0 src="favicon.png"> &nbsp;  DynamoRIO version 11.92.20790 --- Fri Dec 4 2026 03:08:37 &nbsp; <img border=0 src="favicon.png">
 </small></address>

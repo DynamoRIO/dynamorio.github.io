@@ -38,12 +38,15 @@ permalink: /memref_8h.html
 
 <p>DrMemtrace trace entry structures.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;assert.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="trace__entry_8h.html">trace_entry.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
 Data Structures</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__phys__t.html">dynamorio::drmemtrace::_memref_phys_t</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__data__t.html">dynamorio::drmemtrace::_memref_data_t</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__instr__t.html">dynamorio::drmemtrace::_memref_instr_t</a></td></tr>
@@ -70,6 +73,18 @@ Typedefs</h2></td></tr>
 <tr class="separator:a513b2e3221fb3f740542d7498ab25fa8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3e5e148e77271ee047c9f3e79f82fd87"><td class="memItemLeft" align="right" valign="top">typedef int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a3e5e148e77271ee047c9f3e79f82fd87">dynamorio::drmemtrace::memref_tid_t</a></td></tr>
 <tr class="separator:a3e5e148e77271ee047c9f3e79f82fd87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a873e45cb76dbd7911d3e471c57952606"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__phys__t.html">dynamorio::drmemtrace::_memref_phys_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a873e45cb76dbd7911d3e471c57952606">dynamorio::drmemtrace::memref_phys_t</a></td></tr>
+<tr class="separator:a873e45cb76dbd7911d3e471c57952606"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbc3884160238ddcf822eb48863d03c9"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__data__t.html">dynamorio::drmemtrace::_memref_data_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#afbc3884160238ddcf822eb48863d03c9">dynamorio::drmemtrace::memref_data_t</a></td></tr>
+<tr class="separator:afbc3884160238ddcf822eb48863d03c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dd7d77b12746ceceb92c4c53e777736"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__instr__t.html">dynamorio::drmemtrace::_memref_instr_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a3dd7d77b12746ceceb92c4c53e777736">dynamorio::drmemtrace::memref_instr_t</a></td></tr>
+<tr class="separator:a3dd7d77b12746ceceb92c4c53e777736"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5368db49d3df8e1ebcfee30e23bfbab"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__flush__t.html">dynamorio::drmemtrace::_memref_flush_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#af5368db49d3df8e1ebcfee30e23bfbab">dynamorio::drmemtrace::memref_flush_t</a></td></tr>
+<tr class="separator:af5368db49d3df8e1ebcfee30e23bfbab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06f39bc87d214a15f34b8cb32f481239"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__thread__exit__t.html">dynamorio::drmemtrace::_memref_thread_exit_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a06f39bc87d214a15f34b8cb32f481239">dynamorio::drmemtrace::memref_thread_exit_t</a></td></tr>
+<tr class="separator:a06f39bc87d214a15f34b8cb32f481239"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a537b03ca9dfd81e58414f7b51394c526"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__marker__t.html">dynamorio::drmemtrace::_memref_marker_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a537b03ca9dfd81e58414f7b51394c526">dynamorio::drmemtrace::memref_marker_t</a></td></tr>
+<tr class="separator:a537b03ca9dfd81e58414f7b51394c526"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae4a471ed806967b2b6f911b6ef770704"><td class="memItemLeft" align="right" valign="top">typedef union <a class="el" href="uniondynamorio_1_1drmemtrace_1_1__memref__t.html">dynamorio::drmemtrace::_memref_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#ae4a471ed806967b2b6f911b6ef770704">dynamorio::drmemtrace::memref_t</a></td></tr>
 <tr class="separator:ae4a471ed806967b2b6f911b6ef770704"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -89,9 +104,15 @@ Functions</h2></td></tr>
 <tr class="separator:a8acb004d3ab8b200b5fc4d4ac145c55e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9999f67005065d6e82d34ef66e8ec0db"><td class="memItemLeft" align="right" valign="top">static memref_tid_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a9999f67005065d6e82d34ef66e8ec0db">dynamorio::drmemtrace::tid_from_memref_tid</a> (memref_tid_t tid)</td></tr>
 <tr class="separator:a9999f67005065d6e82d34ef66e8ec0db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf017c03086f254d943302b9fcc64359"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#abf017c03086f254d943302b9fcc64359">dynamorio::drmemtrace::memref_num_translations</a> (const memref_t &amp;memref)</td></tr>
+<tr class="separator:abf017c03086f254d943302b9fcc64359"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9591dbadec00941eed4d3125af3239d"><td class="memItemLeft" align="right" valign="top">static const memref_phys_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#ae9591dbadec00941eed4d3125af3239d">dynamorio::drmemtrace::memref_phys</a> (const memref_t &amp;memref, uint32_t i)</td></tr>
+<tr class="separator:ae9591dbadec00941eed4d3125af3239d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:aa3cafbd73bbec2eb291380e88842ab7b"><td class="memItemLeft" align="right" valign="top">static constexpr addr_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#aa3cafbd73bbec2eb291380e88842ab7b">dynamorio::drmemtrace::MEMREF_PHYS_ADDR_UNKNOWN</a> = ~static_cast&lt;addr_t&gt;(0)</td></tr>
+<tr class="separator:aa3cafbd73bbec2eb291380e88842ab7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac830533bb90de0ee0ccc3a573fe12f3e"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#ac830533bb90de0ee0ccc3a573fe12f3e">dynamorio::drmemtrace::MEMREF_T_SIZE_BYTES</a> = sizeof(_memref_instr_t)</td></tr>
 <tr class="separator:ac830533bb90de0ee0ccc3a573fe12f3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -103,5 +124,5 @@ Variables</h2></td></tr>
 <!--BEGIN GENERATE_TREEVIEW-->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer" style="float:none;text-align:center"><img border=0 src="favicon.png"> &nbsp;  DynamoRIO version 11.92.20783 --- Fri Nov 27 2026 03:08:40 &nbsp; <img border=0 src="favicon.png">
+    <li class="footer" style="float:none;text-align:center"><img border=0 src="favicon.png"> &nbsp;  DynamoRIO version 11.92.20790 --- Fri Dec 4 2026 03:08:35 &nbsp; <img border=0 src="favicon.png">
 </small></address>

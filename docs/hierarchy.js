@@ -53,6 +53,7 @@
     [ "dynamorio::drmemtrace::_memref_flush_t", "structdynamorio_1_1drmemtrace_1_1__memref__flush__t.html", null ],
     [ "dynamorio::drmemtrace::_memref_instr_t", "structdynamorio_1_1drmemtrace_1_1__memref__instr__t.html", null ],
     [ "dynamorio::drmemtrace::_memref_marker_t", "structdynamorio_1_1drmemtrace_1_1__memref__marker__t.html", null ],
+    [ "dynamorio::drmemtrace::_memref_phys_t", "structdynamorio_1_1drmemtrace_1_1__memref__phys__t.html", null ],
     [ "dynamorio::drmemtrace::_memref_t", "uniondynamorio_1_1drmemtrace_1_1__memref__t.html", null ],
     [ "dynamorio::drmemtrace::_memref_thread_exit_t", "structdynamorio_1_1drmemtrace_1_1__memref__thread__exit__t.html", null ],
     [ "_module_data_t", "struct__module__data__t.html", null ],

@@ -30,7 +30,7 @@ permalink: /API_tutorial_annotation5.html
 <div class="line"><span class="keywordtype">void</span> handle_mark_mem_defined_if_addressable(<span class="keywordtype">void</span> *p, <span class="keywordtype">size_t</span> size)</div>
 <div class="line">{</div>
 <div class="line">    <span class="keywordtype">size_t</span> *skip_size = <a class="code" href="dr__tools_8h.html#a82f6546fc3e259e64493aeda5a8f1c86">dr_global_alloc</a>(<span class="keyword">sizeof</span>(<span class="keywordtype">size_t</span>));</div>
-<div class="line">    <a class="code" href="group__drcontainers.html#ga3d443ee70d3fd35d853b9697f999cbf7">hashtable_add_replace</a>(skip_init_check_table, p, skip_size);</div>
+<div class="line">    <a class="code" href="group__drcontainers.html#gaad3ce225584a1f13e01f3605ccf6e983">drhashtable_add_replace</a>(skip_init_check_table, p, skip_size);</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line">DR_EXPORT <span class="keywordtype">void</span></div>
@@ -44,7 +44,7 @@ permalink: /API_tutorial_annotation5.html
 <div class="ttc" id="adr__api_8h_html_a2b938c98dd186cc94eef6880f9e3c3e9"><div class="ttname"><a href="dr__api_8h.html#a2b938c98dd186cc94eef6880f9e3c3e9">dr_client_main</a></div><div class="ttdeci">DR_EXPORT void dr_client_main(client_id_t id, int argc, const char *argv[])</div></div>
 <div class="ttc" id="adr__defines_8h_html_a68540a70b4f8150a4fe6dcec91bf8825"><div class="ttname"><a href="dr__defines_8h.html#a68540a70b4f8150a4fe6dcec91bf8825">client_id_t</a></div><div class="ttdeci">uint client_id_t</div><div class="ttdef"><b>Definition:</b> dr_defines.h:389</div></div>
 <div class="ttc" id="adr__tools_8h_html_a82f6546fc3e259e64493aeda5a8f1c86"><div class="ttname"><a href="dr__tools_8h.html#a82f6546fc3e259e64493aeda5a8f1c86">dr_global_alloc</a></div><div class="ttdeci">DR_API void * dr_global_alloc(size_t size)</div></div>
-<div class="ttc" id="agroup__drcontainers_html_ga3d443ee70d3fd35d853b9697f999cbf7"><div class="ttname"><a href="group__drcontainers.html#ga3d443ee70d3fd35d853b9697f999cbf7">hashtable_add_replace</a></div><div class="ttdeci">void * hashtable_add_replace(hashtable_t *table, void *key, void *payload)</div></div>
+<div class="ttc" id="agroup__drcontainers_html_gaad3ce225584a1f13e01f3605ccf6e983"><div class="ttname"><a href="group__drcontainers.html#gaad3ce225584a1f13e01f3605ccf6e983">drhashtable_add_replace</a></div><div class="ttdeci">void * drhashtable_add_replace(hashtable_t *table, void *key, void *payload)</div></div>
 </div><!-- fragment --><p>After registering the handler, all instances of the new annotation will be transformed into a clean call to handle_mark_mem_defined_if_addressable(), where the arguments to the annotation macro become arguments to the clean call.</p>
 <p>[ <a class="el" href="API_tutorial_annotation4.html">prev</a> | <a class="el" href="API_tutorial_annotation6.html">next</a> ] </p>
 </div></div><!-- contents -->
@@ -54,5 +54,5 @@ permalink: /API_tutorial_annotation5.html
 <!--BEGIN GENERATE_TREEVIEW-->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer" style="float:none;text-align:center"><img border=0 src="favicon.png"> &nbsp;  DynamoRIO version 11.92.20783 --- Fri Nov 27 2026 03:08:44 &nbsp; <img border=0 src="favicon.png">
+    <li class="footer" style="float:none;text-align:center"><img border=0 src="favicon.png"> &nbsp;  DynamoRIO version 11.92.20790 --- Fri Dec 4 2026 03:08:37 &nbsp; <img border=0 src="favicon.png">
 </small></address>

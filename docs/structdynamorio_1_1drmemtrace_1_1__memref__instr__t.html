@@ -51,6 +51,12 @@ Data Fields</h2></td></tr>
 <tr class="separator:aa533c31e6527a9b841a0dd54c41bc128"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a979ae4e781b922a680a0309ed2ade4b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a55b7fcd36826c1ba1b6c06daddfcb777">addr_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__instr__t.html#a979ae4e781b922a680a0309ed2ade4b5">indirect_branch_target</a></td></tr>
 <tr class="separator:a979ae4e781b922a680a0309ed2ade4b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade2b67d676fa6009bc3d63d0d0a28a7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a873e45cb76dbd7911d3e471c57952606">memref_phys_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__instr__t.html#ade2b67d676fa6009bc3d63d0d0a28a7a">phys0</a></td></tr>
+<tr class="separator:ade2b67d676fa6009bc3d63d0d0a28a7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a674dd47e08bdc6557456a2527c81e73a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__instr__t.html#a674dd47e08bdc6557456a2527c81e73a">num_translations</a></td></tr>
+<tr class="separator:a674dd47e08bdc6557456a2527c81e73a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f3aba17dd28f460eec387b076585fda"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacedynamorio_1_1drmemtrace.html#a873e45cb76dbd7911d3e471c57952606">memref_phys_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdynamorio_1_1drmemtrace_1_1__memref__instr__t.html#a9f3aba17dd28f460eec387b076585fda">phys_rest</a></td></tr>
+<tr class="separator:a9f3aba17dd28f460eec387b076585fda"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A trace entry representing an instruction fetch. </p>
@@ -112,6 +118,51 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Valid only for an indirect branch instruction (types <a class="el" href="namespacedynamorio_1_1drmemtrace.html#a00e926de2230d3f712dcae422e6cb59cae403104b32f80172d1de44fa2be68308">TRACE_TYPE_INSTR_INDIRECT_JUMP</a>, <a class="el" href="namespacedynamorio_1_1drmemtrace.html#a00e926de2230d3f712dcae422e6cb59cacc3080616dae8fc7acd5442e32f281b4">TRACE_TYPE_INSTR_INDIRECT_CALL</a>, and <a class="el" href="namespacedynamorio_1_1drmemtrace.html#a00e926de2230d3f712dcae422e6cb59caad76afa3331b194dce2c0743bf33c993">TRACE_TYPE_INSTR_RETURN</a>). Holds the actual target of that branch. This is only present in trace version <a class="el" href="namespacedynamorio_1_1drmemtrace.html#ad84239da3ba299ee4ebcf24134e6b5daa15c44ecec7fe8199d013bac8b759909e">TRACE_ENTRY_VERSION_BRANCH_INFO</a> and higher. </p>
+
+</div>
+</div>
+<a id="a674dd47e08bdc6557456a2527c81e73a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a674dd47e08bdc6557456a2527c81e73a">&#9670;&nbsp;</a></span>num_translations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t dynamorio::drmemtrace::_memref_instr_t::num_translations</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The number of translations the instruction spans, or 0 if not translated. </p>
+
+</div>
+</div>
+<a id="ade2b67d676fa6009bc3d63d0d0a28a7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade2b67d676fa6009bc3d63d0d0a28a7a">&#9670;&nbsp;</a></span>phys0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedynamorio_1_1drmemtrace.html#a873e45cb76dbd7911d3e471c57952606">memref_phys_t</a> dynamorio::drmemtrace::_memref_instr_t::phys0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The first translation touched by the instruction; its addr is the physical address of addr. </p>
+
+</div>
+</div>
+<a id="a9f3aba17dd28f460eec387b076585fda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f3aba17dd28f460eec387b076585fda">&#9670;&nbsp;</a></span>phys_rest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="namespacedynamorio_1_1drmemtrace.html#a873e45cb76dbd7911d3e471c57952606">memref_phys_t</a>* dynamorio::drmemtrace::_memref_instr_t::phys_rest</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The remaining num_translations - 1 translations, or nullptr if num_translations &lt;= 1. Owned by the <a class="el" href="classdynamorio_1_1drmemtrace_1_1reader__t.html">dynamorio::drmemtrace::reader_t</a> that produced this record and only valid until it produces the next record, even in copies of this record. </p>
 
 </div>
 </div>
@@ -184,5 +235,5 @@ Data Fields</h2></td></tr>
 <!--BEGIN GENERATE_TREEVIEW-->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer" style="float:none;text-align:center"><img border=0 src="favicon.png"> &nbsp;  DynamoRIO version 11.92.20783 --- Fri Nov 27 2026 03:08:45 &nbsp; <img border=0 src="favicon.png">
+    <li class="footer" style="float:none;text-align:center"><img border=0 src="favicon.png"> &nbsp;  DynamoRIO version 11.92.20790 --- Fri Dec 4 2026 03:08:38 &nbsp; <img border=0 src="favicon.png">
 </small></address>
