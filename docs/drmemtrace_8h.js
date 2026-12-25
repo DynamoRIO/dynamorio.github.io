@@ -21,7 +21,7 @@
     [ "drmemtrace_buffer_handoff", "drmemtrace_8h.html#ac1494261afdcd992385876afdd660e1a", null ],
     [ "drmemtrace_client_main", "drmemtrace_8h.html#a9e7c889c48426d00d708b6374c1fdcf7", null ],
     [ "drmemtrace_custom_module_data", "drmemtrace_8h.html#ae928b4aceb19475c965eb8de4d7ca07a", null ],
-    [ "drmemtrace_dump_module_info", "drmemtrace_8h.html#a76494671bfb06e1c0a1e758feb819e70", null ],
+    [ "drmemtrace_dump_module_info", "drmemtrace_8h.html#a7d4c0f87398455353f10c5e524422645", null ],
     [ "drmemtrace_filter_threads", "drmemtrace_8h.html#a0c628011b0f875bb8dc3397052b4d0b5", null ],
     [ "drmemtrace_get_bytes_written", "drmemtrace_8h.html#afd092a382178b0c3d26a46431c062c75", null ],
     [ "drmemtrace_get_encoding_path", "drmemtrace_8h.html#a29b5fb1574fa31468d064659fdae6efc", null ],

@@ -331,7 +331,7 @@
     [ "drmemtrace_buffer_handoff", "namespacedynamorio_1_1drmemtrace.html#ac1494261afdcd992385876afdd660e1a", null ],
     [ "drmemtrace_client_main", "namespacedynamorio_1_1drmemtrace.html#a9e7c889c48426d00d708b6374c1fdcf7", null ],
     [ "drmemtrace_custom_module_data", "namespacedynamorio_1_1drmemtrace.html#ae928b4aceb19475c965eb8de4d7ca07a", null ],
-    [ "drmemtrace_dump_module_info", "namespacedynamorio_1_1drmemtrace.html#a76494671bfb06e1c0a1e758feb819e70", null ],
+    [ "drmemtrace_dump_module_info", "namespacedynamorio_1_1drmemtrace.html#a7d4c0f87398455353f10c5e524422645", null ],
     [ "drmemtrace_filter_threads", "namespacedynamorio_1_1drmemtrace.html#a0c628011b0f875bb8dc3397052b4d0b5", null ],
     [ "drmemtrace_get_bytes_written", "namespacedynamorio_1_1drmemtrace.html#afd092a382178b0c3d26a46431c062c75", null ],
     [ "drmemtrace_get_encoding_path", "namespacedynamorio_1_1drmemtrace.html#a29b5fb1574fa31468d064659fdae6efc", null ],
